@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHANASHREE RAMKRUSHN GAIKWAD— Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111418;
+      --muted: #4b5563;
+      --light-muted: #6b7280;
+      --rule: #d1d5db;
+      --rule-heavy: #111418;
+      --surface: #f4f5f7;
+      --navy: #0f2942;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.62;
+      border-top: 6px solid var(--navy);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      font-weight: 500;
+    }
+
+    a:hover {
+      border-bottom-color: var(--navy);
+    }
+
+    /* Header / Masthead */
+    header {
+      padding-bottom: 1.75rem;
+      border-bottom: 2px solid var(--rule-heavy);
+      margin-bottom: 2.25rem;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .location-meta {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .role-statement {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 0.5rem;
+    }
+
+    .contact-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* At-a-Glance Disciplines Strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+      margin-top: 1.5rem;
+    }
+
+    .pillar {
+      padding: 0.85rem 1rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .pillar:last-child {
+      border-right: none;
+    }
+
+    .pillar-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--light-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .pillar-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Navigation */
+    nav {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--rule-heavy);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    h2 span.sec-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--light-muted);
+    }
+
+    .lead-text {
+      font-size: 1rem;
+      color: var(--ink);
+      max-width: 78ch;
+      border-left: 3px solid var(--navy);
+      padding-left: 1rem;
+    }
+
+    /* Technical Specification Table */
+    table.spec {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.spec th,
+    table.spec td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.spec th {
+      width: 230px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    table.spec tr:first-child th,
+    table.spec tr:first-child td {
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Featured Project & Experience Entries */
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .entry-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .entry-meta {
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: 600;
+      margin: 0.2rem 0 0.75rem;
+    }
+
+    .entry ul {
+      margin: 0.45rem 0 0.6rem 1.25rem;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .entry li {
+      margin-bottom: 0.45rem;
+    }
+
+    .entry-links {
+      font-size: 0.86rem;
+      margin-top: 0.85rem;
+    }
+
+    .sep {
+      color: var(--rule);
+      margin: 0 0.5rem;
+    }
+
+    /* Architecture Flow Bar */
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin: 1rem 0 1.15rem;
+      padding: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+
+    .flow-step {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      border-left: 2px solid var(--navy);
+      padding-left: 0.6rem;
+    }
+
+    .flow-step strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.15rem;
+    }
+
+    /* Two-column Education Grid */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .edu-block {
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--navy);
+      padding: 1.15rem 1.25rem;
+      background: var(--bg);
+    }
+
+    .edu-degree {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-school {
+      font-size: 0.92rem;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-period {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-details {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.1rem;
+      border-top: 2px solid var(--rule-heavy);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .pillars,
+      .flow-bar,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .pillar:last-child {
+        border-bottom: none;
+      }
+      table.spec th,
+      table.spec td {
+        display: block;
+        width: 100%;
+      }
+      table.spec th {
+        border-bottom: none;
+        padding-bottom: 0.2rem;
+      }
+    }
+
+    /* Clean PDF / Print Output */
+    @media print {
+      body {
+        border-top: none;
+        font-size: 10.5pt;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+      nav {
+        display: none;
+      }
+      .edu-block,
+      .entry,
+      .flow-bar {
+        break-inside: avoid;
+      }
+      a {
+        color: var(--ink);
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="masthead">
+        <div>
+          <h1>DHANASHREE RAMKRUSHN GAIKWAD</h1>
+          <p class="role-statement">Electronics &amp; Telecommunication Engineer &nbsp;|&nbsp; Embedded Systems, IoT &amp; Automation</p>
+        </div>
+        <div class="location-meta">[PUNE, INDIA]</div>
+      </div>
+
+      <div class="contact-row">
+        <a href="mailto:[dhanashreeg774@gmail.com]">[dhanashreeg774@gmail.com]</a>
+        <a href="[https://github.com/shreegaikwad06]" target="_blank">github.com/shreegaikwad06</a>
+        <a href="[https://linkedin.com/in/yourprofile]" target="_blank">linkedin.com/in/[yourprofile]</a>
+        <a href="[resume.pdf]" target="_blank">Curriculum Vitae (PDF)</a>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-label">Primary Domain</div>
+          <div class="pillar-value">Embedded C &amp; Firmware</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-label">Systems &amp; Connectivity</div>
+          <div class="pillar-value">Wearable IoT &amp; Sensor Interfacing</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-label">Automation &amp; Data</div>
+          <div class="pillar-value">Python, Serial Protocols &amp; SQL</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#profile">Profile</a>
+        <a href="#competencies">Technical Profile</a>
+        <a href="#project">Featured Project</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+      </nav>
+    </header>
+
+    <section id="profile">
+      <h2>Profile <span class="sec-num">01</span></h2>
+      <p class="lead-text">
+         Electronics and Telecommunication engineer building at the intersection of Embedded C, connected hardware, and automated testing. Backed by hands-on internship experience and end-to-end project work spanning inertial/biomedical sensing and cellular alerting. Focused on writing deterministic firmware and solving real-world hardware constraints without unnecessary complexity.
+      </p>
+    </section>
+
+    <section id="competencies">
+      <h2>Technical Profile <span class="sec-num">02</span></h2>
+      <table class="spec">
+        <tr>
+          <th>Programming Languages</th>
+          <td>[Embedded C, C++, Python, HTML]</td>
+        </tr>
+        <tr>
+          <th>Microcontrollers &amp; Hardware</th>
+          <td>[Arduino / ESP32 / STM32,  Pulse &amp; Temperature Sensors, GSM Modules]</td>
+        </tr>
+        <tr>
+          <th>Communication Protocols</th>
+          <td>[UART, I2C, SPI]</td>
+        </tr>
+        <tr>
+          <th>Instrumentation &amp; Tools</th>
+          <td>[Multimeter, Digital Oscilloscope, Git, Linux, VS Code]</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="project">
+      <h2>Featured Project <span class="sec-num">03</span></h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Elderly Fall Detector with Body Temperature and Heart Rate Monitoring</span>
+          <span class="entry-date">[DEC 2025]</span>
+        </div>
+        <div class="entry-meta">Wearable Safety Handbelt &nbsp;&bull;&nbsp; Embedded C &nbsp;&bull;&nbsp; Inertial &amp; Biomedical Sensors &nbsp;&bull;&nbsp; GSM Emergency Alerting</div>
+
+        <div class="flow-bar">
+          <div class="flow-step">
+            <strong>01. Sense</strong>
+            Motion/tilt, heart rate, and body temperature read continuously from wrist belt.
+          </div>
+          <div class="flow-step">
+            <strong>02. Process</strong>
+            Microcontroller evaluates acceleration thresholds and vital-sign readings.
+          </div>
+          <div class="flow-step">
+            <strong>03. Verify</strong>
+            Post-impact inactivity check helps filter out normal arm movement.
+          </div>
+          <div class="flow-step">
+            <strong>04. Alert</strong>
+            Automatic emergency call and vital-data notification sent to caregiver.
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Problem &amp; Objective:</strong> Designed a standalone wearable handbelt for elderly individuals who travel or step out unaccompanied. When a sudden fall or abnormal event occurs, the system automatically initiates an emergency call to a preset contact number along with the wearer’s real-time heart rate and body temperature.</li>
+          <li><strong>System Architecture &amp; Hardware:</strong> Integrated motion sensing for sudden-impact/orientation detection, optical heart rate sensing, and body temperature sensing onto a compact microcontroller-based wrist unit paired with a GSM communication module for cellular calling and alerting without relying on a paired smartphone.</li>
+          <li><strong>Firmware &amp; Logic:</strong> Programmed continuous sensor polling and threshold-based event detection in Embedded C, packaging live pulse rate (BPM) and temperature (°C) readings immediately upon trigger so caregivers receive actionable physiological context during an emergency.</li>
+          <li><strong>Practical Validation:</strong> Tuned detection sensitivity and alert-handling delays to reduce false triggers from routine hand gestures while maintaining reliable call initiation during simulated fall events.</li>
+        </ul>
+
+        
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education <span class="sec-num">04</span></h2>
+      <div class="edu-grid">
+
+        <div class="edu-block">
+          <div class="edu-degree">[B.E. / B.Tech in Electronics &amp; Telecommunication]</div>
+          <div class="edu-school">[ MITAOE, PUNE]</div>
+          <div class="edu-period">[2026 – 2029] &nbsp;|&nbsp; Score: [9.55 / 10 CGPA]</div>
+          <div class="edu-details">
+            <strong>Key Coursework:</strong> [Microcontrollers, Digital Electronics, Signals &amp; Systems, Control Systems, Computer Networks]
+          </div>
+        </div>
+
+        <div class="edu-block">
+          <div class="edu-degree">[ Diploma in ENTC]</div>
+          <div class="edu-school">[GOVERNMENT POLYTECHNIC, AMRAVATI]</div>
+          <div class="edu-period">[2023 – 2026] &nbsp;|&nbsp; Score: [86.49%]</div>
+          <div class="edu-details">
+            <strong>Focus / Honors:</strong> [Relevant technical foundation,  academic distinction.]
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience &amp; Technical Activities <span class="sec-num">05</span></h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">[INTERN ROLE - Test Engineer Trainee]</span>
+          <span class="entry-date">[Jan 2026 –  Apr 2026] (4 Months)</span>
+        </div>
+        <div class="entry-meta">[Atomberg Innovations PVT LTD], [PUNE]</div>
+        <ul>
+          
+      </div>
+    </section>
+
+    <footer>
+      <span>[Dhanashree Ramkrushn Gaikwad] &mdash; ENGINEERING DOSSIER</span>
+      <span>UPDATED DECEMBER 2026</span>
+    </footer>
+
+  </div>
+</body>
+</html>
